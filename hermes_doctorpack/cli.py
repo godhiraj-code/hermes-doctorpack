@@ -58,7 +58,11 @@ def doctorpack_command(raw_args: str | argparse.Namespace = "") -> str:
         return json.dumps(result, indent=2, ensure_ascii=False) if getattr(raw_args, "json", False) else _summarize(result)
 
     try:
-        argv = shlex.split(str(raw_args or ""))
+        lexer = shlex.shlex(str(raw_args or ""), posix=True)
+        lexer.whitespace_split = True
+        lexer.commenters = ""
+        lexer.escape = ""  # Windows paths use literal backslashes.
+        argv = list(lexer)
     except ValueError as exc:
         return f"Usage: /doctorpack [scan|plugins|postmortem] [--lookback-hours N]\nParse error: {exc}"
     parser = argparse.ArgumentParser(prog="doctorpack", add_help=False)

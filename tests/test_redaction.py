@@ -104,7 +104,7 @@ def synthetic_home(tmp_path):
         "status=healthy",
     ]
     (logs / "agent.log").write_text(
-        "\n".join(f"2099-01-01T00:00:00Z ERROR plugin {line}" for line in lines),
+        "\n".join(f"2099-01-01T00:00:00Z ERROR plugin token=synthetic-target-value {line}" for line in lines),
         encoding="utf-8",
     )
     plugin_dir = tmp_path / "plugins" / "token=synthetic-discovered-value"

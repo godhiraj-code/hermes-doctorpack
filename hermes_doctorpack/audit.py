@@ -201,7 +201,8 @@ def _scan_logs(home: Path, *, lookback_hours: int, focus_words: Iterable[str] = 
                 continue
             if not _is_recent(line, cutoff):
                 continue
-            if any(w in low for w in ERROR_WORDS + WARN_WORDS):
+            signal = re.sub(r'"failed"\s*:\s*0(?=\s*[,}])', '', low)
+            if any(w in signal for w in ERROR_WORDS + WARN_WORDS):
                 ts = _parse_ts(line)
                 evidence.append(
                     Evidence(
@@ -396,7 +397,7 @@ def plugin_check(args: dict[str, Any]) -> dict[str, Any]:
                 f"{plugin_name} was not found in user plugin manifests or config lists. It may be bundled or pip-installed; run hermes plugins list for authoritative discovery."
             ))
 
-    evidence = _scan_logs(home, lookback_hours=lookback, focus_words=PLUGIN_WORDS)
+    evidence = _scan_logs(home, lookback_hours=lookback, focus_words=(plugin_name,) if plugin_name else PLUGIN_WORDS)
     if evidence:
         findings.append(_finding(
             "plugins.log_evidence", "recent plugin log warnings/errors", "warn", "medium", "medium",
