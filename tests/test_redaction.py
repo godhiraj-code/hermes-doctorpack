@@ -10,6 +10,17 @@ from hermes_doctorpack.cli import doctorpack_command
 
 
 @pytest.mark.parametrize("raw", [
+    '"token": synthetic-value, status=ok',
+    "'password': synthetic-value, status=ok",
+    '"Authorization": Basic synthetic-value, status=ok',
+])
+def test_yaml_quoted_keys_with_plain_values(raw):
+    result = redact(raw)
+    assert "synthetic-value" not in result
+    assert "[REDACTED], status=ok" in result
+
+
+@pytest.mark.parametrize("raw", [
     '{"api_key": "synthetic-private-value"}',
     "password='synthetic private value'",
     "Authorization: Bearer synthetic-private-value",

@@ -1,5 +1,5 @@
 name: doctorpack
-version: 0.1.0
+version: 0.1.1
 description: Local-first diagnostics, safety audit, and incident postmortems for Hermes Agent.
 author: Dhiraj Das + Hermes Agent
 provides_tools:

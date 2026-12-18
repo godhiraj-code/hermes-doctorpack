@@ -28,10 +28,10 @@ SECRET_PATTERNS: tuple[re.Pattern[str], ...] = (
         # Consume escaped/doubled quotes, including a final lone escape in a log tail.
         r"((?:\\[^\r\n]|\3\3|(?!\3)[^\\\r\n]|\\(?=[\r\n]|$))*)(?:\3|(?=[\r\n]|$))"
     ),
-    re.compile(r"(?i)(authorization)(\s*[:=]\s*)((?:bearer|basic)\s+[^\s'\"{},;]+)"),
+    re.compile(r"(?i)(authorization[\"']?)(\s*[:=]\s*)((?:bearer|basic)\s+[^\s'\"{},;]+)"),
     re.compile(r"(?i)(\bbearer\s+[^\s'\"{},;]+)"),
     re.compile(r"(github_pat_[A-Za-z0-9_]{20,})"),
-    re.compile(r"(?i)(api[_-]?key|token|secret|password|passwd|pwd|bearer|authorization)(\s*[:=]\s*)([^\s'\"{},;]+)"),
+    re.compile(r"(?i)((?:api[_-]?key|token|secret|password|passwd|pwd|bearer|authorization)[\"']?)(\s*[:=]\s*)([^\s'\"{},;]+)"),
     re.compile(r"(?i)(sk-[A-Za-z0-9_\-]{20,})"),
     re.compile(r"(?i)(xox[baprs]-[A-Za-z0-9\-]{20,})"),
     re.compile(r"(?i)(gh[pousr]_[A-Za-z0-9_]{20,})"),
